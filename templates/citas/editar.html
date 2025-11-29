@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Detalles Cita{% endblock %}
+{% block header_title %}Gestionar Cita{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="POST">
+        
+        <div class="status-bar">
+            <label>Estado actual:</label>
+            <select name="estado" class="select-box" style="font-weight: bold;">
+                <option value="Pendiente" {% if cita['Estado'] == 'Pendiente' %}selected{% endif %}>🟡 Pendiente</option>
+                <option value="Confirmada" {% if cita['Estado'] == 'Confirmada' %}selected{% endif %}>🔵 Confirmada</option>
+                <option value="Completada" {% if cita['Estado'] == 'Completada' %}selected{% endif %}>🟢 Completada</option>
+                <option value="Cancelada" {% if cita['Estado'] == 'Cancelada' %}selected{% endif %}>🔴 Cancelada</option>
+            </select>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" name="fecha" value="{{ cita['Fecha'] }}" required>
+            </div>
+            <div class="form-group">
+                <label>Inicio</label>
+                <input type="time" name="hora_inicio" value="{{ cita['HoraInicio'] }}" required>
+            </div>
+            <div class="form-group">
+                <label>Fin</label>
+                <input type="time" name="hora_fin" value="{{ cita['HoraFin'] }}" required>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" name="accion" value="eliminar" class="btn-delete" onclick="return confirm('¿Seguro que deseas borrar esta cita?');">
+                🗑️ Eliminar
+            </button>
+            
+            <div>
+                <a href="{{ url_for('agenda') }}" class="btn-cancel">Cancelar</a>
+                <button type="submit" name="accion" value="guardar" class="btn-save">Guardar Cambios</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-container { max-width: 500px; background: white; padding: 30px; border-radius: 10px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .status-bar { background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; border-left: 5px solid #3498db; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    
+    .form-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+    
+    .btn-save { background-color: #27ae60; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-delete { background-color: #c0392b; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-cancel { color: #7f8c8d; text-decoration: none; margin-right: 15px; }
+</style>
+{% endblock %}

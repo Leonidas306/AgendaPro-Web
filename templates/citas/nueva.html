@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva Cita{% endblock %}
+{% block header_title %}Agendar Cita{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="POST">
+        
+        <div class="form-group">
+            <label>Seleccionar Cliente *</label>
+            <select name="cliente_id" required class="select-box">
+                <option value="" disabled selected>-- Busca un cliente --</option>
+                {% for cliente in clientes %}
+                    <option value="{{ cliente['ClienteID'] }}">{{ cliente['Nombre'] }}</option>
+                {% endfor %}
+            </select>
+            <small><a href="{{ url_for('clientes_nuevo') }}">¿No está en la lista? Regístralo aquí</a></small>
+        </div>
+
+        <div class="form-group">
+            <label>Servicio a Realizar *</label>
+            <select name="servicio_id" required class="select-box" id="servicioSelect">
+                <option value="" disabled selected>-- Elige un servicio --</option>
+                {% for servicio in servicios %}
+                    <option value="{{ servicio['ServicioID'] }}" data-duracion="{{ servicio['DuracionMinutos'] }}">
+                        {{ servicio['NombreServicio'] }} ({{ servicio['DuracionMinutos'] }} min) - ${{ servicio['Precio'] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Fecha *</label>
+                <input type="date" name="fecha" required id="fechaInput">
+            </div>
+            
+            <div class="form-group">
+                <label>Hora Inicio *</label>
+                <input type="time" name="hora_inicio" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Hora Fin</label>
+                <input type="time" name="hora_fin" required>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('agenda') }}" class="btn-cancel">Cancelar</a>
+            <button type="submit" class="btn-save">Confirmar Cita</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-container { max-width: 500px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin: 0 auto; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #34495e; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    
+    input, .select-box { width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 5px; background: white; box-sizing: border-box; }
+    
+    .form-actions { display: flex; justify-content: space-between; margin-top: 30px; }
+    .btn-save { background-color: #2c3e50; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+    .btn-save:hover { background-color: #1a252f; }
+    .btn-cancel { color: #7f8c8d; text-decoration: none; padding: 12px; }
+</style>
+
+<script>
+    // Poner la fecha de hoy automáticamente
+    document.getElementById('fechaInput').valueAsDate = new Date();
+</script>
+{% endblock %}

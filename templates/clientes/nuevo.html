@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Cliente{% endblock %}
+{% block header_title %}Registrar Cliente{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="POST">
+        <div class="form-group">
+            <label>Nombre Completo *</label>
+            <input type="text" name="nombre" required placeholder="Ej. Ana Pérez">
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Teléfono *</label>
+                <input type="text" name="telefono" required placeholder="Ej. 55-1234-5678">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="cliente@ejemplo.com">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Notas Adicionales</label>
+            <textarea name="notas" rows="3" placeholder="Alergias, preferencias, etc."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('clientes_lista') }}" class="btn-cancel">Cancelar</a>
+            <button type="submit" class="btn-save">Guardar Cliente</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-container { max-width: 600px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin: 0 auto; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #34495e; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 5px; box-sizing: border-box; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    
+    .form-actions { display: flex; justify-content: space-between; margin-top: 30px; }
+    .btn-save { background-color: #2980b9; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+    .btn-save:hover { background-color: #21618c; }
+    .btn-cancel { color: #7f8c8d; text-decoration: none; padding: 12px; }
+</style>
+{% endblock %}

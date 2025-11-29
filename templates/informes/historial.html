@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Historial Cliente{% endblock %}
+{% block header_title %}Historial de {{ cliente['Nombre'] }}{% endblock %}
+
+{% block content %}
+<div class="report-container">
+    
+    <!-- Resumen del Cliente -->
+    <div class="client-summary">
+        <h3>👤 Datos del Cliente</h3>
+        <p><strong>Teléfono:</strong> {{ cliente['Telefono'] }}</p>
+        <p><strong>Email:</strong> {{ cliente['Email'] or 'No registrado' }}</p>
+        <p><strong>Notas:</strong> {{ cliente['Notas'] or 'Sin notas adicionales' }}</p>
+        <a href="{{ url_for('informes_lista') }}" style="color: #7f8c8d; font-size: 0.9em;">← Volver a la lista</a>
+    </div>
+
+    <!-- Tabla de Citas -->
+    <div class="history-list">
+        <h3>📅 Historial de Citas</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Servicio</th>
+                    <th>Estado</th>
+                    <th>Monto</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cita in citas %}
+                <tr>
+                    <td>{{ cita['Fecha'] }} <small>({{ cita['HoraInicio'] }})</small></td>
+                    <td>{{ cita['NombreServicio'] }}</td>
+                    <td>
+                        <!-- Etiquetas de colores según estado -->
+                        {% if cita['Estado'] == 'Completada' %}
+                            <span class="tag tag-green">Completada</span>
+                        {% elif cita['Estado'] == 'Pendiente' %}
+                            <span class="tag tag-orange">Pendiente</span>
+                        {% elif cita['Estado'] == 'Cancelada' %}
+                            <span class="tag tag-red">Cancelada</span>
+                        {% else %}
+                            <span class="tag tag-blue">{{ cita['Estado'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td>${{ cita['Precio'] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; color: #7f8c8d;">
+                        Este cliente aún no tiene citas registradas.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .report-container { display: flex; gap: 20px; }
+    .client-summary { flex: 1; background: white; padding: 20px; border-radius: 8px; height: fit-content; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .history-list { flex: 3; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table th, .data-table td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+    
+    /* Estilos para las etiquetas de estado */
+    .tag { padding: 4px 8px; border-radius: 12px; font-size: 0.85em; font-weight: bold; color: white; }
+    .tag-green { background-color: #27ae60; }
+    .tag-orange { background-color: #f39c12; }
+    .tag-red { background-color: #c0392b; }
+    .tag-blue { background-color: #3498db; }
+</style>
+{% endblock %}

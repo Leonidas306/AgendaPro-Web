@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes{% endblock %}
+{% block header_title %}Cartera de Clientes{% endblock %}
+
+{% block content %}
+<div class="card-container">
+    <div style="text-align: right; margin-bottom: 20px;">
+        <a href="{{ url_for('clientes_nuevo') }}" class="btn-primary">➕ Registrar Nuevo Cliente</a>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td><strong>{{ cliente['Nombre'] }}</strong></td>
+                <td>{{ cliente['Telefono'] }}</td>
+                <td>{{ cliente['Email'] }}</td>
+                <td>
+                    <a href="#" class="btn-small">Editar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: #7f8c8d;">
+                    No hay clientes registrados aún.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .card-container { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    
+    .btn-primary {
+        background-color: #27ae60; color: white; padding: 10px 20px; 
+        text-decoration: none; border-radius: 5px; font-weight: bold;
+    }
+    .btn-primary:hover { background-color: #219150; }
+
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .data-table th, .data-table td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+    .data-table th { background-color: #f8f9fa; color: #2c3e50; }
+    .btn-small { color: #3498db; text-decoration: none; font-size: 0.9em; }
+</style>
+{% endblock %}

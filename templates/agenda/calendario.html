@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Agenda{% endblock %}
+{% block header_title %}Agenda Semanal{% endblock %}
+
+{% block content %}
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+
+<div class="dashboard-container">
+    <div class="actions-bar">
+        <a href="{{ url_for('citas_nueva') }}" class="btn-accion">➕ Nueva Cita</a>
+        <a href="#" class="btn-secundario">👥 Nuevo Cliente</a>
+    </div>
+
+    <div id='calendar'></div>
+</div>
+
+<style>
+    /* Estilos del contenedor */
+    .dashboard-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        height: 75vh; /* Altura para que quepa bien */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .actions-bar { margin-bottom: 20px; }
+
+    .btn-accion {
+        text-decoration: none;
+        padding: 10px 20px;
+        background-color: #2c3e50; /* Azul oscuro elegante */
+        color: white;
+        border-radius: 5px;
+        font-weight: bold;
+        margin-right: 10px;
+        transition: 0.3s;
+    }
+    .btn-accion:hover { background-color: #34495e; }
+
+    .btn-secundario {
+        text-decoration: none;
+        padding: 10px 20px;
+        background-color: #ecf0f1;
+        color: #2c3e50;
+        border-radius: 5px;
+        border: 1px solid #bdc3c7;
+        transition: 0.3s;
+    }
+    .btn-secundario:hover { background-color: #bdc3c7; }
+
+    /* El Calendario ocupará el resto del espacio */
+    #calendar {
+        flex-grow: 1;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    
+    /* Pequeños ajustes visuales al calendario */
+    .fc-toolbar-title { font-size: 1.2em !important; }
+    .fc-button { background-color: #2c3e50 !important; border: none !important; }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        
+        // Recibimos los datos de Python (convertidos a JSON seguro)
+        var eventosCitas = {{ eventos|tojson }};
+
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'timeGridWeek', // Vista semanal por horas
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            locale: 'es', // Idioma español
+            slotMinTime: '08:00:00', // La agenda empieza a las 8 AM
+            slotMaxTime: '20:00:00', // Termina a las 8 PM
+            allDaySlot: false, // Ocultar fila de "Todo el día"
+            events: eventosCitas, // ¡Aquí cargamos tus citas!
+            height: '100%',
+            // --- AGREGAR ESTO ---
+            eventClick: function(info) {
+                // Obtenemos el ID de la cita desde el evento
+                var citaId = info.event.extendedProps.cita_id;
+                
+                // Si no viene en extendedProps, intentamos con el ID directo si lo mapeamos antes
+                if (!citaId) {
+                    // Como en app.py no pasamos el ID explícitamente en el JSON 'eventos', 
+                    // necesitamos ajustar app.py primero. (Ver Paso 2 abajo)
+                    window.location.href = "/citas/editar/" + info.event.id;
+                }
+            }
+            // --------------------
+        });
+        
+        calendar.render();
+    });
+</script>
+{% endblock %}

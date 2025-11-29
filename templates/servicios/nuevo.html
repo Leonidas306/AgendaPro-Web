@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Servicio{% endblock %}
+{% block header_title %}Crear Servicio{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form method="POST">
+        <div class="form-group">
+            <label>Nombre del Servicio *</label>
+            <input type="text" name="nombre" required placeholder="Ej. Consulta General, Corte de Cabello">
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Duración (Minutos) *</label>
+                <input type="number" name="duracion" required placeholder="Ej. 60">
+            </div>
+            <div class="form-group">
+                <label>Precio ($) *</label>
+                <input type="number" step="0.01" name="precio" required placeholder="Ej. 500.00">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Descripción (Opcional)</label>
+            <textarea name="descripcion" rows="3" placeholder="Detalles de lo que incluye..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('servicios_lista') }}" class="btn-cancel">Cancelar</a>
+            <button type="submit" class="btn-save">Guardar Servicio</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Estilos consistentes con el resto de la app */
+    .form-container { max-width: 500px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin: 0 auto; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #34495e; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 5px; box-sizing: border-box; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-actions { display: flex; justify-content: space-between; margin-top: 30px; }
+    .btn-save { background-color: #8e44ad; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+    .btn-save:hover { background-color: #732d91; }
+    .btn-cancel { color: #7f8c8d; text-decoration: none; padding: 12px; }
+</style>
+{% endblock %}

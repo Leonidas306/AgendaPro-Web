@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Servicios{% endblock %}
+{% block header_title %}Catálogo de Servicios{% endblock %}
+
+{% block content %}
+<div class="card-container">
+    <div style="text-align: right; margin-bottom: 20px;">
+        <a href="{{ url_for('servicios_nuevo') }}" class="btn-primary">🛠️ Nuevo Servicio</a>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Servicio</th>
+                <th>Duración</th>
+                <th>Precio</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for servicio in servicios %}
+            <tr>
+                <td><strong>{{ servicio['NombreServicio'] }}</strong></td>
+                <td>{{ servicio['DuracionMinutos'] }} min</td>
+                <td>${{ servicio['Precio'] }}</td>
+                <td style="color: #7f8c8d; font-size: 0.9em;">{{ servicio['Descripcion'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: #7f8c8d;">
+                    No has registrado servicios. ¡Crea el primero!
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    /* Reutilizamos los estilos de tabla que ya usamos en Clientes */
+    .card-container { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .btn-primary { background-color: #8e44ad; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    .btn-primary:hover { background-color: #732d91; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .data-table th, .data-table td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+    .data-table th { background-color: #f8f9fa; color: #2c3e50; }
+</style>
+{% endblock %}
